@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>19-10 pham huu manh</title>
+    <style>
+        /* ---------- Base & Variables ---------- */
+        :root {
+            --bg: #0b0b0c;
+            --panel: #0f1113;
+            --muted: #9aa3ad;
+            --accent: #e91e63;
+            --glass: rgba(255, 255, 255, 0.03);
+            --card: #0d1112;
+            --card-2: #0b1213;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(180deg, #070708 0%, #0b0b0c 100%);
+            color: #e6eef6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.45;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        /* ---------- Top header ---------- */
+        header.site-header {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0)), var(--panel);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            backdrop-filter: blur(6px);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 0;
+        }
+
+        .brand {
+            flex: 0 0 auto;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            letter-spacing: 0.3px;
+        }
+
+        .brand .tag {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-top: 4px
+        }
+
+        /* nav menu */
+        nav.nav {
+            flex: 1
+        }
+
+        ul.menu {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0
+        }
+
+        ul.menu li {
+            position: relative
+        }
+
+        ul.menu a {
+            display: block;
+            padding: 10px 14px;
+            color: #eaf2fb;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all .16s;
+            font-weight: 600
+        }
+
+        ul.menu a:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.02)
+        }
+
+        .has-dropdown .dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            background: var(--card);
+            min-width: 200px;
+            border-radius: 10px;
+            padding: 8px 6px;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, .6);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .has-dropdown:hover .dropdown {
+            display: block;
+            animation: drop .16s ease-out
+        }
+
+        .dropdown li a {
+            color: var(--muted);
+            padding: 8px 12px;
+            display: block;
+            border-radius: 8px;
+            font-weight: 500
+        }
+
+        .dropdown li a:hover {
+            background: rgba(255, 255, 255, 0.02);
+            color: #fff
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .greeting {
+            color: #ffd9e6;
+            font-weight: 700
+        }
+
+        .cart-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 8px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        /* ---------- Login hero (top) ---------- */
+        section.login-hero {
+            min-height: 72vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 0;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 960px;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+        }
+
+        .login-intro {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .login-intro h2 {
+            margin: 0;
+            font-size: 1.6rem
+        }
+
+        .login-intro p.lead {
+            color: var(--muted);
+            margin: 0;
+            max-width: 46ch
+        }
+
+        .login-form {
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(0, 0, 0, 0));
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .login-form label {
+            font-size: .95rem;
+            color: var(--muted)
+        }
+
+        .login-form input {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.01);
+            color: #fff;
+            outline: none;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .btn.primary {
+            background: linear-gradient(90deg, var(--accent), #ff5b88);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(233, 30, 99, 0.12)
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        .note {
+            font-size: .86rem;
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        /* ---------- Shop / Product sections ---------- */
+        main {
+            padding: 28px 0 60px
+        }
+
+        .product-section {
+            margin: 30px 0;
+            padding: 20px 0
+        }
+
+        .product-section h2 {
+            margin: 0 0 12px;
+            font-size: 1.3rem;
+            text-align: left;
+            color: #fff
+        }
+
+        .section-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px
+        }
+
+        /* horizontal carousel */
+        .carousel {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .carousel::-webkit-scrollbar {
+            height: 10px
+        }
+
+        .carousel::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px
+        }
+
+        .product-card {
+            flex: 0 0 320px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.00));
+            border-radius: 14px;
+            padding: 12px;
+            scroll-snap-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+            transition: transform .28s, box-shadow .28s;
+            display: flex;
+            flex-direction: column;
+            min-height: 420px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7)
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .product-card h3 {
+            font-size: 1rem;
+            margin: 12px 0 6px;
+            min-height: 48px
+        }
+
+        .product-card .desc {
+            color: var(--muted);
+            font-size: .92rem;
+            margin-bottom: 10px;
+            min-height: 36px
+        }
+
+        .product-card .meta {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: space-between
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.05rem
+        }
+
+        /* carousel arrows (floating) */
+        .carousel-wrap {
+            position: relative
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            z-index: 40;
+        }
+
+        .arrow.left {
+            left: -22px
+        }
+
+        .arrow.right {
+            right: -22px
+        }
+
+        /* ---------- Cart (panel) ---------- */
+        .cart-panel {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(0, 0, 0, 0));
+            border-radius: 12px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            border-radius: 10px;
+            padding: 10px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(0, 0, 0, 0));
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px
+        }
+
+        .cart-meta h4 {
+            margin: 0 0 6px
+        }
+
+        .cart-meta .muted {
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .qty-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .small {
+            padding: 8px 10px;
+            font-size: .9rem;
+            border-radius: 8px
+        }
+
+        .outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--muted)
+        }
+
+        .primary {
+            background: linear-gradient(90deg, var(--accent), #ff5b88);
+            color: #fff;
+            border: none
+        }
+
+        /* ---------- Success ---------- */
+        .success-card {
+            max-width: 780px;
+            margin: 40px auto;
+            padding: 28px;
+            border-radius: 12px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(0, 0, 0, 0));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .6)
+        }
+
+        .success-card h2 {
+            margin-top: 6px;
+            color: #fff
+        }
+
+        /* ---------- Footer ---------- */
+        footer.site-footer {
+            padding: 24px 0;
+            color: var(--muted);
+            text-align: center
+        }
+
+        /* ---------- Animations & Responsive ---------- */
+        @keyframes drop {
+            from {
+                opacity: 0;
+                transform: translateY(-6px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @media (max-width:1000px) {
+            .login-card {
+                grid-template-columns: 1fr;
+                padding: 18px
+            }
+
+            .product-card {
+                flex: 0 0 280px
+            }
+
+            .arrow.left {
+                left: 6px
+            }
+
+            .arrow.right {
+                right: 6px
+            }
+        }
+
+        @media (max-width:700px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px
+            }
+
+            .carousel {
+                gap: 12px
+            }
+
+            .product-card {
+                flex: 0 0 240px
+            }
+
+            .brand h1 {
+                font-size: 1.1rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <h1>Hiệu Sách Online</h1>
+                <div class="tag">Sách chất — Giá tốt — Giao học tập</div>
+            </div>
+
+            <nav class="nav">
+                <ul class="menu">
+                    <li><a href="#shop" data-nav>Trang chủ</a></li>
+
+                    <li class="has-dropdown">
+                        <a href="#sgk" data-nav>Sách giáo khoa ▾</a>
+                        <ul class="dropdown">
+                            <li><a href="#sgk" data-nav>Toàn bộ SGK</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-dropdown">
+                        <a href="#truyen" data-nav>Truyện tranh ▾</a>
+                        <ul class="dropdown">
+                            <li><a href="#truyen" data-nav>Tất cả truyện</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-dropdown">
+                        <a href="#tieu" data-nav>Tiểu thuyết ▾</a>
+                        <ul class="dropdown">
+                            <li><a href="#tieu" data-nav>Tiểu thuyết</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-dropdown">
+                        <a href="#lichsu" data-nav>Lịch sử ▾</a>
+                        <ul class="dropdown">
+                            <li><a href="#lichsu" data-nav>Lịch sử</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="greeting" id="headerGreeting">Xin chào, <strong>Khách!</strong></div>
+                <a class="cart-btn" href="#cart" id="cartAnchor">🛒 <span id="cartCount">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== LOGIN HERO (top) ========== -->
+    <section class="login-hero" id="login">
+        <div class="container">
+            <div class="login-card">
+                <div class="login-intro">
+                    <h2>Chào mừng đến Hiệu Sách Online</h2>
+                    <p class="lead">Trang demo học tập — hãy đăng nhập để vào cửa hàng. Giao diện tối (dark mode),
+                        carousel, giỏ hàng và thanh toán mô phỏng đều có trong một file.</p>
+                    <p class="note">Lưu ý: mật khẩu chỉ để demo; dữ liệu giỏ hàng được lưu tạm bằng trình duyệt
+                        (localStorage).</p>
+                </div>
+
+                <form class="login-form" id="loginForm">
+                    <label for="username">Tên đăng nhập</label>
+                    <input id="username" name="username" type="text" placeholder="vd: manhpham" required>
+
+                    <label for="password">Mật khẩu</label>
+                    <input id="password" name="password" type="password" placeholder="••••••" required>
+
+                    <div class="form-actions">
+                        <button class="btn primary" type="submit">Đăng nhập & vào cửa hàng</button>
+                        <button class="btn ghost" type="button" id="skipBtn">Xem thử (không đăng nhập)</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MAIN SHOP ========== -->
+    <main class="container" id="shop" style="scroll-margin-top:92px;">
+        <!-- Greeting under header (as user requested) -->
+        <div style="text-align:center;margin:14px 0 6px">
+            <div
+                style="display:inline-block;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03); box-shadow:0 10px 30px rgba(0,0,0,.5)">
+                <div id="pageGreeting" style="color:#ffdfe9;font-weight:700">Xin chào, <span
+                        id="userNameDisplay">Khách</span>!</div>
+            </div>
+        </div>
+
+        <!-- ---------- Category: SGK ---------- -->
+        <section class="product-section" id="sgk">
+            <div class="section-top">
+                <h2>Sách Giáo Khoa</h2>
+                <div class="controls">
+                    <button class="arrow left" data-target="sgk-carousel" aria-label="prev">◀</button>
+                    <button class="arrow right" data-target="sgk-carousel" aria-label="next">▶</button>
+                </div>
+            </div>
+
+            <div class="carousel-wrap">
+                <div class="carousel" id="sgk-carousel"></div>
+            </div>
+        </section>
+
+        <!-- ---------- Category: Truyện tranh ---------- -->
+        <section class="product-section" id="truyen">
+            <div class="section-top">
+                <h2>Truyện Tranh</h2>
+                <div class="controls">
+                    <button class="arrow left" data-target="truyen-carousel">◀</button>
+                    <button class="arrow right" data-target="truyen-carousel">▶</button>
+                </div>
+            </div>
+            <div class="carousel-wrap">
+                <div class="carousel" id="truyen-carousel"></div>
+            </div>
+        </section>
+
+        <!-- ---------- Category: Tiểu thuyết ---------- -->
+        <section class="product-section" id="tieu">
+            <div class="section-top">
+                <h2>Tiểu thuyết</h2>
+                <div class="controls">
+                    <button class="arrow left" data-target="tieu-carousel">◀</button>
+                    <button class="arrow right" data-target="tieu-carousel">▶</button>
+                </div>
+            </div>
+            <div class="carousel-wrap">
+                <div class="carousel" id="tieu-carousel"></div>
+            </div>
+        </section>
+
+        <!-- ---------- Category: Lịch sử ---------- -->
+        <section class="product-section" id="lichsu">
+            <div class="section-top">
+                <h2>Lịch Sử</h2>
+                <div class="controls">
+                    <button class="arrow left" data-target="lichsu-carousel">◀</button>
+                    <button class="arrow right" data-target="lichsu-carousel">▶</button>
+                </div>
+            </div>
+            <div class="carousel-wrap">
+                <div class="carousel" id="lichsu-carousel"></div>
+            </div>
+        </section>
+
+        <!-- ========== CART SECTION (single-page) ========== -->
+        <section id="cart" style="margin-top:40px">
+            <div style="display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap">
+                <div style="flex:1; min-width:320px">
+                    <h2>Giỏ hàng của bạn</h2>
+                    <div class="cart-panel" id="cartPanel">
+                        <div id="cartList" class="cart-list">
+                            <!-- động bởi JS -->
+                        </div>
+                        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center">
+                            <div style="color:var(--muted)">Tổng cộng:</div>
+                            <div style="font-weight:900; color:var(--accent)" id="cartTotal">0₫</div>
+                        </div>
+                        <div style="margin-top:12px;display:flex;gap:12px;justify-content:flex-end">
+                            <button class="btn outline" id="clearCart">Xóa giỏ hàng</button>
+                            <button class="btn primary" id="checkoutBtn">Thanh toán</button>
+                        </div>
+                    </div>
+                </div>
+
+                <aside style="width:360px; min-width:260px">
+                    <div class="cart-panel">
+                        <h3>Thông tin đơn hàng</h3>
+                        <div style="color:var(--muted);margin-bottom:12px">Cửa hàng demo: thông tin thanh toán mô
+                            phỏng</div>
+                        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+                            <input id="buyerName" placeholder="Tên người nhận"
+                                style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff">
+                        </div>
+                        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+                            <input id="buyerPhone" placeholder="SĐT"
+                                style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff">
+                        </div>
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <input id="buyerAddr" placeholder="Địa chỉ giao hàng"
+                                style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff">
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ========== SUCCESS (hidden initially) ========== -->
+        <section id="success" style="display:none;margin-top:40px">
+            <div class="success-card">
+                <h2>Thanh toán thành công 🎉</h2>
+                <p id="successMsg">Cảm ơn bạn! Đơn hàng <strong id="orderId">ORD-...</strong> đã được ghi nhận.</p>
+                <div style="margin-top:14px;display:flex;gap:12px;justify-content:center">
+                    <button class="btn primary" id="continueBtn">Tiếp tục mua sắm</button>
+                    <button class="btn outline" id="logoutBtn">Đăng xuất</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer container">
+        <div>19-10 Pham Huu Manh</div>
+    </footer>
+
+    <!-- ========== JS (All in one) ========== -->
+    <script>
+        /* ---------- Data mẫu (6 sách mỗi danh mục) ---------- */
+        const PRODUCTS = {
+            sgk: [
+                { id: 'sgk1', title: 'Toán 12 - Bài tập nâng cao', price: 35000, img: 'anhbai/images (4).jpg' },
+                { id: 'sgk2', title: 'Văn 11 - Giáo trình', price: 30000, img: 'anhbai/images (5).jpg' },
+                { id: 'sgk3', title: 'Địa Lý 10 - Tổng hợp', price: 32000, img: 'incon/images (4).jpg' },
+                { id: 'sgk4', title: 'Sử 9 - Lược sử', price: 28000, img: 'incon/images.jpg' },
+                { id: 'sgk5', title: 'Lý 8 - Cơ bản', price: 31000, img: 'incon/images (1).jpg' },
+                { id: 'sgk6', title: 'Hóa 7 - Thực hành', price: 29000, img: 'Hóa 7 - Thực hành' }
+            ],
+            truyen: [
+                { id: 'tr1', title: 'Naruto - Tập 1', price: 45000, img: 'anhbai/tải xuống (2).jpg' },
+                { id: 'tr2', title: 'One Piece - Tập 1', price: 50000, img: 'anhbai/image_63818.webp' },
+                { id: 'tr3', title: 'Doraemon - Tập 1', price: 40000, img: 'anhbai/tải xuống (5).jpg' },
+                { id: 'tr4', title: 'Conan - Tập 1', price: 48000, img: 'anhbai/tải xuống (3).jpg' },
+                { id: 'tr5', title: 'Dragon Ball', price: 39000, img: 'anhbai/tải xuống (4).jpg' },
+                { id: 'tr6', title: 'Mickey Classics', price: 29000, img: 'anhbai/images.jpg' }
+            ],
+            tieu: [
+                { id: 'tt1', title: 'Sherlock Holmes', price: 79000, img: 'anhbai/Sherlock-Holmes-prc-pdf-epub.jpg' },
+                { id: 'tt2', title: 'Mưa Đỏ ', price: 65000, img: 'anhbai/tải xuống (6).jpg' },
+                { id: 'tt3', title: 'Trinh Thám ', price: 72000, img: 'anhbai/tải xuống (7).jpg' },
+                { id: 'tt4', title: 'Tiểu thuyết Thánh Khư  ', price: 88000, img: 'anhbai/12305-thanh-khu-1.jpg' },
+                { id: 'tt5', title: 'Tiểu thuyết thế giớ hoàn mỹ  ', price: 54000, img: 'anhbai/b13e4c83-9b58-4632-aac3-6a80873ae9ea.jpeg  ' },
+                { id: 'tt6', title: 'Tiểu thuyết già thiên ', price: 61000, img: 'anhbai/nhasachmienphi-gia-thien.jpg' }
+            ],
+            lichsu: [
+                { id: 'ls1', title: 'Lịch sử Việt Nam 1', price: 60000, img: 'anhbai/Lich-su-Viet-Nam-tap-1.jpg' },
+                { id: 'ls2', title: 'Lịch sử Thế giới', price: 75000, img: 'anhbai/images (1).jpg' },
+                { id: 'ls3', title: 'Những trận đánh nổi tiếng Việt Nam', price: 65000, img: 'anhbai/tải xuống.jpg' },
+                { id: 'ls4', title: 'Anh hùng dân tộc Việt Nam', price: 52000, img: 'anhbai/308193627_1710588795983841_2040784126981655711_n.jpg' },
+                { id: 'ls5', title: 'Thời đại cổ đại', price: 47000, img: 'anhbai/images (2).jpg' },
+                { id: 'ls6', title: 'Nước và con người', price: 43000, img: 'anhbai/images (3).jpg' }
+            ]
+        };
+
+        /* ---------- Helpers ---------- */
+        const $ = sel => document.querySelector(sel);
+        const $$ = sel => Array.from(document.querySelectorAll(sel));
+        const formatVND = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "₫";
+
+        /* ---------- Render carousels ---------- */
+        function renderCarousel(catId, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            PRODUCTS[catId].forEach(p => {
+                const card = document.createElement('article');
+                card.className = 'product-card';
+                card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}">
+          <h3>${p.title}</h3>
+          <div class="desc">Mô tả ngắn gọn để demo giao diện. Thêm mô tả thực tế khi cần.</div>
+          <div class="meta">
+            <div class="price">${formatVND(p.price)}</div>
+            <div>
+              <button class="btn small outline" data-id="${p.id}" data-cat="${catId}" onclick="addToCart('${p.id}','${catId}')">Thêm vào giỏ</button>
+            </div>
+          </div>
+        `;
+                container.appendChild(card);
+            })
+        }
+
+        /* ---------- Carousel controls ---------- */
+        function attachCarouselArrows() {
+            document.querySelectorAll('.arrow').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const target = document.getElementById(btn.dataset.target);
+                    if (!target) return;
+                    const dir = btn.classList.contains('left') ? -1 : 1;
+                    target.scrollBy({ left: dir * 340, behavior: 'smooth' });
+                });
+            });
+        }
+
+        /* ---------- Cart (localStorage) ---------- */
+        const CART_KEY = 'demo_cart_v1';
+        function loadCart() { return JSON.parse(localStorage.getItem(CART_KEY) || '[]') }
+        function saveCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)) }
+        function addToCart(id, cat) {
+            // find product
+            const p = PRODUCTS[cat].find(x => x.id === id);
+            if (!p) return;
+            const cart = loadCart();
+            const ex = cart.find(i => i.id === p.id);
+            if (ex) ex.qty++;
+            else cart.push({ id: p.id, title: p.title, price: p.price, img: p.img, qty: 1 });
+            saveCart(cart);
+            updateCartUI();
+            // feedback
+            toast('Đã thêm vào giỏ hàng: ' + p.title);
+        }
+
+        function updateCartUI() {
+            const cart = loadCart();
+            $('#cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+            renderCartList();
+        }
+
+        function renderCartList() {
+            const list = $('#cartList');
+            list.innerHTML = '';
+            const cart = loadCart();
+            if (cart.length === 0) {
+                list.innerHTML = '<div style="color:var(--muted)">Giỏ hàng trống.</div>';
+                $('#cartTotal').textContent = '0₫';
+                return;
+            }
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+          <img src="${item.img}" alt="${item.title}">
+          <div style="flex:1">
+            <div class="cart-meta"><h4>${item.title}</h4><div class="muted">Giá: ${formatVND(item.price)}</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+            <div class="qty-controls">
+              <button class="btn small outline" onclick="changeQty('${item.id}', -1)">-</button>
+              <div style="padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.02);margin:0 6px">${item.qty}</div>
+              <button class="btn small outline" onclick="changeQty('${item.id}', 1)">+</button>
+            </div>
+            <button class="btn small outline" onclick="removeItem('${item.id}')">Xóa</button>
+          </div>
+        `;
+                list.appendChild(row);
+            });
+            $('#cartTotal').textContent = formatVND(total);
+        }
+
+        function changeQty(id, delta) {
+            const cart = loadCart();
+            const it = cart.find(i => i.id === id);
+            if (!it) return;
+            it.qty += delta;
+            if (it.qty <= 0) {
+                const idx = cart.findIndex(i => i.id === id);
+                cart.splice(idx, 1);
+            }
+            saveCart(cart);
+            updateCartUI();
+        }
+
+        function removeItem(id) {
+            let cart = loadCart();
+            cart = cart.filter(i => i.id !== id);
+            saveCart(cart);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            localStorage.removeItem(CART_KEY);
+            updateCartUI();
+            toast('Giỏ hàng đã được xóa.');
+        }
+
+        /* ---------- Checkout (mô phỏng) ---------- */
+        function checkout() {
+            const cart = loadCart();
+            if (cart.length === 0) { alert('Giỏ hàng rỗng.'); return; }
+            const name = document.getElementById('buyerName').value.trim();
+            const phone = document.getElementById('buyerPhone').value.trim();
+            const addr = document.getElementById('buyerAddr').value.trim();
+            if (!name || !phone || !addr) { alert('Vui lòng nhập tên, số điện thoại và địa chỉ.'); return; }
+            // simulate success
+            const orderId = 'ORD' + Date.now().toString().slice(-8);
+            // clear cart
+            clearCart();
+            // show success section with orderId
+            document.getElementById('orderId').textContent = orderId;
+            document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById('success').style.display = 'block';
+            // hide cart section visually (smooth)
+            document.getElementById('cart').scrollIntoView({ behavior: 'smooth' });
+            toast('Thanh toán thành công: ' + orderId);
+            // scroll to success
+            setTimeout(() => document.getElementById('success').scrollIntoView({ behavior: 'smooth' }), 500);
+        }
+
+        /* ---------- Login & UI ---------- */
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim() || 'Khách';
+            // set greeting
+            document.getElementById('userNameDisplay').textContent = username;
+            document.getElementById('headerGreeting').innerHTML = 'Xin chào, <strong>' + username + '</strong>!';
+            // store username in sessionStorage (optional)
+            sessionStorage.setItem('demo_user', username);
+            // smooth scroll to shop
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+            // optional: collapse login (hide)
+            setTimeout(() => { document.getElementById('login').style.display = 'none'; }, 700);
+        });
+
+        // Skip button
+        document.getElementById('skipBtn').addEventListener('click', function () {
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => { document.getElementById('login').style.display = 'none'; }, 700);
+        });
+
+        // Continue & Logout in success
+        document.getElementById('continueBtn').addEventListener('click', () => {
+            document.getElementById('success').style.display = 'none';
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            sessionStorage.removeItem('demo_user');
+            // restore login
+            document.getElementById('login').style.display = 'block';
+            document.getElementById('login').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('userNameDisplay').textContent = 'Khách';
+            document.getElementById('headerGreeting').innerHTML = 'Xin chào, <strong>Khách!</strong>';
+        });
+
+        // cart controls
+        document.getElementById('clearCart').addEventListener('click', () => {
+            if (confirm('Xóa toàn bộ giỏ hàng?')) clearCart();
+        });
+        document.getElementById('checkoutBtn').addEventListener('click', checkout);
+
+        /* ---------- Toast (mini feedback) ---------- */
+        function toast(msg) {
+            const t = document.createElement('div');
+            t.textContent = msg;
+            Object.assign(t.style, {
+                position: 'fixed', right: '18px', bottom: '18px', background: 'rgba(0,0,0,0.6)', color: '#fff',
+                padding: '10px 14px', borderRadius: '10px', zIndex: 9999, boxShadow: '0 10px 30px rgba(0,0,0,0.6)'
+            });
+            document.body.appendChild(t);
+            setTimeout(() => t.style.opacity = 0, 2200);
+            setTimeout(() => t.remove(), 2600);
+        }
+
+        /* ---------- Init ---------- */
+        function init() {
+            renderCarousel('sgk', 'sgk-carousel');
+            renderCarousel('truyen', 'truyen-carousel');
+            renderCarousel('tieu', 'tieu-carousel');
+            renderCarousel('lichsu', 'lichsu-carousel');
+            attachCarouselArrows();
+            updateCartUI();
+
+            // on load, if username in sessionStorage, display
+            const user = sessionStorage.getItem('demo_user');
+            if (user) {
+                document.getElementById('userNameDisplay').textContent = user;
+                document.getElementById('headerGreeting').innerHTML = 'Xin chào, <strong>' + user + '</strong>!';
+                // hide login section
+                document.getElementById('login').style.display = 'none';
+            }
+
+            // nav anchor smooth behavior (work for menu)
+            document.querySelectorAll('[data-nav]').forEach(a => {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    if (!href || !href.startsWith('#')) return;
+                    const target = document.querySelector(href);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
+
+        // expose some functions globally for inline onclick
+        window.addToCart = addToCart;
+        window.changeQty = changeQty;
+        window.removeItem = removeItem;
+
+        // run
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
